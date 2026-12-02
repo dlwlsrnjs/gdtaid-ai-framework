@@ -1,0 +1,12 @@
+{
+  "channels": 4,
+  "patch_size": 32,
+  "d_model": 768,
+  "n_heads": 12,
+  "n_layers": 12,
+  "ffn_dim": 3072,
+  "num_states": 3,
+  "max_patches": 64,
+  "dropout": 0.1,
+  "attention": "gated"
+}

@@ -1,0 +1,2 @@
+{"subject_id":"synthetic-001","source":"synthetic","split":"train","prompt":"[role=empathic][arousal=0.7] 오늘 긴장돼요.","response":"지금 긴장이 느껴지는군요. 잠깐 쉬어가도 괜찮아요."}
+{"subject_id":"synthetic-002","source":"synthetic","split":"train","prompt":"[role=coaching][engagement=0.8] 작은 목표를 정하고 싶어요.","response":"오늘 해 보고 싶은 작은 활동을 하나 골라볼까요?"}

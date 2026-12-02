@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "gDTaid bounded scene v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "action_id", "environment", "duration_seconds", "difficulty", "lighting", "mission", "asset_prompt"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "action_id": {"enum": ["reflect", "ground", "plan"]},
+    "environment": {"enum": ["forest", "ocean", "garden"]},
+    "duration_seconds": {"type": "integer", "minimum": 30, "maximum": 300},
+    "difficulty": {"type": "number", "minimum": 0, "maximum": 1},
+    "lighting": {"enum": ["soft_daylight", "warm_daylight"]},
+    "mission": {"type": "string", "minLength": 1, "maxLength": 500, "pattern": "\\S"},
+    "asset_prompt": {"type": "string", "minLength": 1, "maxLength": 500, "pattern": "\\S"}
+  }
+}

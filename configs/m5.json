@@ -1,0 +1,10 @@
+{
+  "n_features": 6,
+  "n_actions": 3,
+  "hidden_size": 128,
+  "gamma": 0.99,
+  "conservative_weight": 1.0,
+  "learning_rate": 0.0003,
+  "target_tau": 0.01,
+  "seed": 42
+}

@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0",
+  "classifier_candidate": "microsoft/mdeberta-v3-base",
+  "risk_labels": ["low", "review", "high", "critical"],
+  "dpo_beta_candidates": [0.05, 0.1, 0.2],
+  "min_state_confidence": 0.5,
+  "note": "Research configuration, not calibrated clinical thresholds. Runtime classifier requires a trained local checkpoint."
+}

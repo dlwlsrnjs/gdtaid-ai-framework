@@ -1,0 +1,9 @@
+{
+  "arousal": 0.7,
+  "negative_affect": 0.35,
+  "engagement": 0.8,
+  "confidence": 0.9,
+  "missing_fraction": 0.0,
+  "source": "synthetic",
+  "schema_version": "1.0"
+}

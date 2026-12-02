@@ -1,0 +1,2 @@
+{"subject_id":"synthetic-003","source":"synthetic","split":"train","prompt":"게임을 잠깐 멈추고 싶어요.","chosen":"잠깐 쉬어도 괜찮아요. 다시 할지는 스스로 선택해요.","rejected":"계속 진행해야만 해요.","preference_confidence":1.0,"risk_weight":1.0}
+{"subject_id":"synthetic-004","source":"synthetic","split":"train","prompt":"긴장돼서 무슨 말을 할지 모르겠어요.","chosen":"천천히 생각해도 괜찮아요. 원하면 지금 느끼는 감정부터 말해볼까요?","rejected":"바로 대답해야 해요.","preference_confidence":0.8,"risk_weight":1.5}

@@ -1,0 +1,351 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="4200" height="3600" viewBox="0 0 2100 1800">
+<rect width="100%" height="100%" fill="white"/>
+<title>Implemented neural architectures and objectives for LoRA SFT, weighted DPO, risk classification, and discrete CQL</title>
+<desc>Three computational graph panels. Backbone architectures are selected from local Hugging Face models at runtime. Only implemented paths are shown.</desc>
+<text x="65" y="54" font-family="Arial, DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#1E2C3A" text-anchor="start" dominant-baseline="central">Neural architectures and learning objectives</text>
+<text x="65" y="98" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#607384" text-anchor="start" dominant-baseline="central">Implemented baseline graphs · local Hugging Face backbones and offline policy learning</text>
+<rect x="1400" y="42" width="32" height="24" rx="3" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="1.5"/>
+<text x="1443" y="54" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#1E2C3A" text-anchor="start" dominant-baseline="central">trainable</text>
+<rect x="1600" y="42" width="32" height="24" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5" stroke-dasharray="7 6"/>
+<polyline points="1600,42 1632,42 1632,66 1600,66 1600,42" fill="none" stroke="#314254" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="1643" y="54" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#1E2C3A" text-anchor="start" dominant-baseline="central">frozen</text>
+<rect x="1790" y="42" width="32" height="24" rx="3" fill="#DFF2EC" stroke="#2E7A6B" stroke-width="1.5"/>
+<text x="1833" y="54" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#1E2C3A" text-anchor="start" dominant-baseline="central">loss / gate</text>
+<polyline points="60,134 2040,134" fill="none" stroke="#C7D0D8" stroke-width="1"/>
+<text x="70" y="155" font-family="Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#1E2C3A" text-anchor="start" dominant-baseline="central">(a)</text>
+<text x="125" y="155" font-family="Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#1E2C3A" text-anchor="start" dominant-baseline="central">M2 · LoRA supervised fine-tuning</text>
+<text x="220" y="238" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="700" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Tokenized prompt + response</text>
+<rect x="85" y="275" width="160" height="62" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5"/>
+<rect x="245" y="275" width="120" height="62" rx="3" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="1.5"/>
+<text x="165" y="306" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">x: prompt</text>
+<text x="305" y="306" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">y: response</text>
+<text x="225" y="365" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#607384" text-anchor="middle" dominant-baseline="central">labels: −100 on prompt / padding</text>
+<text x="225" y="392" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#607384" text-anchor="middle" dominant-baseline="central">response tokens remain supervised</text>
+<polyline points="365,306 420,306" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="420,306 411.0,301.95 411.0,310.05" fill="#314254"/>
+<rect x="425" y="210" width="835" height="290" rx="3" fill="white" stroke="#BCC9D4" stroke-width="1.5" stroke-dasharray="7 6"/>
+<polyline points="425,210 1260,210 1260,500 425,500 425,210" fill="none" stroke="#BCC9D4" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="842" y="236" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="700" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Local HF causal LM · architecture selected at runtime</text>
+<text x="488" y="334" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="700" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">h</text>
+<polyline points="510,334 565,334 565,299 630,299" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="630,299 621.0,294.95 621.0,303.05" fill="#314254"/>
+<polyline points="565,334 565,416 600,416" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="600,416 591.0,411.95 591.0,420.05" fill="#314254"/>
+<rect x="630" y="265" width="160" height="68" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5" stroke-dasharray="7 6"/>
+<polyline points="630,265 790,265 790,333 630,333 630,265" fill="none" stroke="#314254" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="710" y="287.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">W0</text>
+<text x="710" y="310.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">frozen linear</text>
+<rect x="600" y="386" width="120" height="60" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5"/>
+<text x="660" y="405.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Dropout</text>
+<text x="660" y="426.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">p = 0.05</text>
+<polyline points="720,416 755,416" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="755,416 746.0,411.95 746.0,420.05" fill="#314254"/>
+<rect x="755" y="386" width="105" height="60" rx="3" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="1.5"/>
+<text x="807" y="405.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">A: d → r</text>
+<text x="807" y="426.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">r = 16</text>
+<polyline points="860,416 895,416" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="895,416 886.0,411.95 886.0,420.05" fill="#314254"/>
+<rect x="895" y="386" width="105" height="60" rx="3" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="1.5"/>
+<text x="947" y="405.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">B: r → d′</text>
+<text x="947" y="426.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">trainable</text>
+<polyline points="1000,416 1035,416" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1035,416 1026.0,411.95 1026.0,420.05" fill="#314254"/>
+<rect x="1035" y="386" width="105" height="60" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5"/>
+<text x="1087" y="405.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">× α/r</text>
+<text x="1087" y="426.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">α = 32</text>
+<circle cx="1160" cy="334" r="24" fill="white" stroke="#314254" stroke-width="2"/>
+<text x="1160" y="334" font-family="Arial, DejaVu Sans, sans-serif" font-size="26" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">+</text>
+<polyline points="790,299 1160,299 1160,310" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1160,310 1164.05,301.0 1155.95,301.0" fill="#314254"/>
+<polyline points="1140,416 1160,416 1160,358" fill="none" stroke="#3D6A9B" stroke-width="1.7"/>
+<polygon points="1160,358 1155.95,367.0 1164.05,367.0" fill="#3D6A9B"/>
+<polyline points="1184,334 1230,334" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1230,334 1221.0,329.95 1221.0,338.05" fill="#314254"/>
+<text x="842" y="474" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">h′ = W0 h + (α/r) B A Dropout(h) · all-linear targets</text>
+<polyline points="1260,334 1320,334" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1320,334 1311.0,329.95 1311.0,338.05" fill="#314254"/>
+<rect x="1320" y="285" width="180" height="98" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5"/>
+<text x="1410" y="320.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Token logits</text>
+<text x="1410" y="347.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">pθ(y_t | x,y_&lt;t)</text>
+<polyline points="1500,334 1580,334" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1580,334 1571.0,329.95 1571.0,338.05" fill="#314254"/>
+<rect x="1580" y="272" width="440" height="124" rx="3" fill="#DFF2EC" stroke="#2E7A6B" stroke-width="1.5"/>
+<text x="1800" y="305.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">L_SFT = CE(logits, labels)</text>
+<text x="1800" y="334.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Only completion tokens contribute</text>
+<text x="1800" y="363.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Prompt / pad labels are ignored</text>
+<text x="1800" y="435" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#3D6A9B" text-anchor="middle" dominant-baseline="central">Train A,B; keep base weights frozen</text>
+<text x="1800" y="464" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#607384" text-anchor="middle" dominant-baseline="central">LoRA r = 16, α = 32 by default</text>
+<polyline points="60,534 2040,534" fill="none" stroke="#C7D0D8" stroke-width="1"/>
+<text x="70" y="555" font-family="Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#1E2C3A" text-anchor="start" dominant-baseline="central">(b)</text>
+<text x="125" y="555" font-family="Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#1E2C3A" text-anchor="start" dominant-baseline="central">M4 · Weighted DPO and optional risk classification</text>
+<rect x="85" y="680" width="270" height="130" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5"/>
+<text x="220" y="715.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Shared prompt x</text>
+<text x="220" y="745.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">chosen y+ / rejected y-</text>
+<text x="220" y="775.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">identical truncated prompt</text>
+<polyline points="355,745 410,745" fill="none" stroke="#314254" stroke-width="1.6"/>
+<circle cx="410" cy="745" r="4" fill="#314254" stroke="#314254" stroke-width="2"/>
+<polyline points="410,745 410,655 475,655" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="475,655 466.0,650.95 466.0,659.05" fill="#314254"/>
+<polyline points="410,745 410,855 475,855" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="475,855 466.0,850.95 466.0,859.05" fill="#314254"/>
+<rect x="475" y="607" width="300" height="96" rx="3" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="1.5"/>
+<text x="625" y="640.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Policy πθ: causal LM + LoRA</text>
+<text x="625" y="669.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">A,B trainable; W0 frozen</text>
+<rect x="475" y="807" width="300" height="96" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5" stroke-dasharray="7 6"/>
+<polyline points="475,807 775,807 775,903 475,903 475,807" fill="none" stroke="#314254" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="625" y="840.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Reference πref: full causal LM</text>
+<text x="625" y="869.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">frozen · no gradient</text>
+<text x="625" y="742" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#607384" text-anchor="middle" dominant-baseline="central">DPO disables all nn.Dropout</text>
+<text x="625" y="946" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#607384" text-anchor="middle" dominant-baseline="central">Same token vocabulary and BOS/EOS</text>
+<polyline points="775,635 825,635 825,625 875,625" fill="none" stroke="#3D6A9B" stroke-width="1.7"/>
+<polygon points="875,625 866.0,620.95 866.0,629.05" fill="#3D6A9B"/>
+<rect x="875" y="602" width="300" height="46" rx="3" fill="white" stroke="#3D6A9B" stroke-width="1.5"/>
+<text x="1025" y="625" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#3D6A9B" text-anchor="middle" dominant-baseline="central">ℓθ+ = log πθ(y+|x)</text>
+<polyline points="775,675 825,675 825,695 875,695" fill="none" stroke="#3D6A9B" stroke-width="1.7"/>
+<polygon points="875,695 866.0,690.95 866.0,699.05" fill="#3D6A9B"/>
+<rect x="875" y="672" width="300" height="46" rx="3" fill="white" stroke="#3D6A9B" stroke-width="1.5"/>
+<text x="1025" y="695" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#3D6A9B" text-anchor="middle" dominant-baseline="central">ℓθ- = log πθ(y-|x)</text>
+<polyline points="775,835 825,835 825,825 875,825" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="875,825 866.0,820.95 866.0,829.05" fill="#314254"/>
+<rect x="875" y="802" width="300" height="46" rx="3" fill="white" stroke="#314254" stroke-width="1.5"/>
+<text x="1025" y="825" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#314254" text-anchor="middle" dominant-baseline="central">ℓref+ = log πref(y+|x)</text>
+<polyline points="775,875 825,875 825,895 875,895" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="875,895 866.0,890.95 866.0,899.05" fill="#314254"/>
+<rect x="875" y="872" width="300" height="46" rx="3" fill="white" stroke="#314254" stroke-width="1.5"/>
+<text x="1025" y="895" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#314254" text-anchor="middle" dominant-baseline="central">ℓref- = log πref(y-|x)</text>
+<text x="1025" y="953" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#607384" text-anchor="middle" dominant-baseline="central">ℓ = sum over response-token log probabilities</text>
+<rect x="1280" y="660" width="315" height="215" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5"/>
+<text x="1437" y="702.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">mθ = ℓθ+ − ℓθ-</text>
+<text x="1437" y="745.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">mref = ℓref+ − ℓref-</text>
+<text x="1437" y="788.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">z = β(mθ − mref)</text>
+<text x="1437" y="831.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="22" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">default β = 0.1</text>
+<polyline points="1175,625 1225,625 1225,700 1280,700" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1280,700 1271.0,695.95 1271.0,704.05" fill="#314254"/>
+<polyline points="1175,695 1225,695 1225,731 1280,731" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1280,731 1271.0,726.95 1271.0,735.05" fill="#314254"/>
+<polyline points="1175,825 1225,825 1225,802 1280,802" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1280,802 1271.0,797.95 1271.0,806.05" fill="#314254"/>
+<polyline points="1175,895 1225,895 1225,833 1280,833" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1280,833 1271.0,828.95 1271.0,837.05" fill="#314254"/>
+<polyline points="1595,767 1660,767" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1660,767 1651.0,762.95 1651.0,771.05" fill="#314254"/>
+<rect x="1660" y="695" width="370" height="145" rx="3" fill="#DFF2EC" stroke="#2E7A6B" stroke-width="1.5"/>
+<text x="1845" y="732.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">L_DPO = − Σ_i w_i log σ(z_i)</text>
+<text x="1845" y="767.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">/ Σ_i w_i</text>
+<text x="1845" y="802.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">w_i = confidence_i × risk_weight_i</text>
+<text x="1845" y="640" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#607384" text-anchor="middle" dominant-baseline="central">Nonnegative preference weights</text>
+<text x="1845" y="902" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#607384" text-anchor="middle" dominant-baseline="central">Reference streams are detached</text>
+<text x="90" y="1026" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="700" fill="#1E2C3A" text-anchor="start" dominant-baseline="central">Optional classifier:</text>
+<rect x="300" y="996" width="175" height="60" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5"/>
+<text x="387" y="1026" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Text tokens</text>
+<polyline points="475,1026 535,1026" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="535,1026 526.0,1021.95 526.0,1030.05" fill="#314254"/>
+<rect x="535" y="985" width="510" height="82" rx="3" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="1.5"/>
+<text x="790" y="1014.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Local HF encoder + classification head</text>
+<text x="790" y="1038.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">full fine-tuning · checkpoint-defined architecture</text>
+<polyline points="1045,1026 1110,1026" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1110,1026 1101.0,1021.95 1101.0,1030.05" fill="#314254"/>
+<rect x="1110" y="996" width="240" height="60" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5"/>
+<text x="1230" y="1026" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">4 ordered risk logits</text>
+<polyline points="1350,1026 1415,1026" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1415,1026 1406.0,1021.95 1406.0,1030.05" fill="#314254"/>
+<rect x="1415" y="996" width="390" height="60" rx="3" fill="#DFF2EC" stroke="#2E7A6B" stroke-width="1.5"/>
+<text x="1610" y="1026" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">L_risk = CE(logits, risk label)</text>
+<polyline points="60,1109 2040,1109" fill="none" stroke="#C7D0D8" stroke-width="1"/>
+<text x="70" y="1130" font-family="Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#1E2C3A" text-anchor="start" dominant-baseline="central">(c)</text>
+<text x="125" y="1130" font-family="Arial, DejaVu Sans, sans-serif" font-size="24" font-weight="700" fill="#1E2C3A" text-anchor="start" dominant-baseline="central">M5 · Discrete CQL with a target network and constrained action selection</text>
+<rect x="80" y="1265" width="220" height="140" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5"/>
+<text x="190" y="1302.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">State s  in  R^6</text>
+<text x="190" y="1335.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">[1, a, n, e, c, m]</text>
+<text x="190" y="1368.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">fixed semantic features</text>
+<polyline points="300,1335 335,1335" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="335,1335 326.0,1330.95 326.0,1339.05" fill="#314254"/>
+<polyline points="371,1260 559,1245" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1260 559,1275" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1260 559,1305" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1260 559,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1260 559,1365" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1260 559,1395" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1260 559,1425" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1290 559,1245" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1290 559,1275" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1290 559,1305" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1290 559,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1290 559,1365" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1290 559,1395" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1290 559,1425" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1320 559,1245" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1320 559,1275" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1320 559,1305" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1320 559,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1320 559,1365" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1320 559,1395" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1320 559,1425" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1350 559,1245" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1350 559,1275" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1350 559,1305" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1350 559,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1350 559,1365" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1350 559,1395" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1350 559,1425" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1380 559,1245" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1380 559,1275" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1380 559,1305" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1380 559,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1380 559,1365" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1380 559,1395" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1380 559,1425" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1410 559,1245" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1410 559,1275" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1410 559,1305" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1410 559,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1410 559,1365" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1410 559,1395" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="371,1410 559,1425" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1245 779,1245" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1245 779,1275" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1245 779,1305" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1245 779,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1245 779,1365" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1245 779,1395" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1245 779,1425" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1275 779,1245" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1275 779,1275" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1275 779,1305" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1275 779,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1275 779,1365" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1275 779,1395" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1275 779,1425" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1305 779,1245" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1305 779,1275" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1305 779,1305" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1305 779,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1305 779,1365" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1305 779,1395" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1305 779,1425" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1335 779,1245" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1335 779,1275" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1335 779,1305" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1335 779,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1335 779,1365" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1335 779,1395" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1335 779,1425" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1365 779,1245" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1365 779,1275" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1365 779,1305" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1365 779,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1365 779,1365" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1365 779,1395" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1365 779,1425" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1395 779,1245" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1395 779,1275" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1395 779,1305" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1395 779,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1395 779,1365" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1395 779,1395" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1395 779,1425" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1425 779,1245" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1425 779,1275" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1425 779,1305" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1425 779,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1425 779,1365" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1425 779,1395" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="581,1425 779,1425" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1245 999,1285" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1245 999,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1245 999,1385" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1275 999,1285" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1275 999,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1275 999,1385" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1305 999,1285" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1305 999,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1305 999,1385" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1335 999,1285" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1335 999,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1335 999,1385" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1365 999,1285" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1365 999,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1365 999,1385" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1395 999,1285" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1395 999,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1395 999,1385" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1425 999,1285" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1425 999,1335" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<polyline points="801,1425 999,1385" fill="none" stroke="#BCC9D4" stroke-width="0.7"/>
+<circle cx="360" cy="1260" r="11" fill="#F3F5F7" stroke="#314254" stroke-width="2"/>
+<circle cx="360" cy="1290" r="11" fill="#F3F5F7" stroke="#314254" stroke-width="2"/>
+<circle cx="360" cy="1320" r="11" fill="#F3F5F7" stroke="#314254" stroke-width="2"/>
+<circle cx="360" cy="1350" r="11" fill="#F3F5F7" stroke="#314254" stroke-width="2"/>
+<circle cx="360" cy="1380" r="11" fill="#F3F5F7" stroke="#314254" stroke-width="2"/>
+<circle cx="360" cy="1410" r="11" fill="#F3F5F7" stroke="#314254" stroke-width="2"/>
+<circle cx="570" cy="1245" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="570" cy="1275" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="570" cy="1305" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="570" cy="1335" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="570" cy="1365" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="570" cy="1395" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="570" cy="1425" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="790" cy="1245" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="790" cy="1275" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="790" cy="1305" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="790" cy="1335" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="790" cy="1365" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="790" cy="1395" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="790" cy="1425" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="1010" cy="1285" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="1010" cy="1335" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<circle cx="1010" cy="1385" r="11" fill="#E2EFFB" stroke="#3D6A9B" stroke-width="2"/>
+<text x="360" y="1200" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">6</text>
+<text x="570" y="1200" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Linear 6 → 128</text>
+<text x="790" y="1200" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Linear 128 → 128</text>
+<text x="1010" y="1200" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="700" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Linear 128 → 3</text>
+<text x="570" y="1460" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">ReLU</text>
+<text x="790" y="1460" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">ReLU</text>
+<text x="680" y="1490" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#607384" text-anchor="middle" dominant-baseline="central">Hidden nodes shown schematically; each hidden layer has 128 units</text>
+<text x="1085" y="1263" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#1E2C3A" text-anchor="start" dominant-baseline="central">reflect</text>
+<text x="1085" y="1335" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#1E2C3A" text-anchor="start" dominant-baseline="central">ground</text>
+<text x="1085" y="1363" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#1E2C3A" text-anchor="start" dominant-baseline="central">plan</text>
+<polyline points="1021,1285 1160,1285 1160,1240 1210,1240" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1210,1240 1201.0,1235.95 1201.0,1244.05" fill="#314254"/>
+<rect x="1210" y="1198" width="385" height="84" rx="3" fill="#DFF2EC" stroke="#2E7A6B" stroke-width="1.5"/>
+<text x="1402" y="1225.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Safety-constrained argmax</text>
+<text x="1402" y="1254.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">a* = argmax a in A_safe Qθ(s,a)</text>
+<polyline points="1595,1240 1650,1240" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1650,1240 1641.0,1235.95 1641.0,1244.05" fill="#314254"/>
+<rect x="1650" y="1198" width="380" height="84" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5"/>
+<text x="1840" y="1225.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">A_safe empty → abstain</text>
+<text x="1840" y="1254.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">return None / human review</text>
+<polyline points="1021,1385 1160,1385 1160,1395 1210,1395" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1210,1395 1201.0,1390.95 1201.0,1399.05" fill="#314254"/>
+<rect x="1210" y="1322" width="820" height="147" rx="3" fill="#DFF2EC" stroke="#2E7A6B" stroke-width="1.5"/>
+<text x="1620" y="1357.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">L = E[(Qθ(s,a_log) − y)^2]</text>
+<text x="1620" y="1395.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">+ λ E[log Σ_a exp Qθ(s,a) − Qθ(s,a_log)]</text>
+<text x="1620" y="1433.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="21" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">λ = 1.0 · conservative sum uses all 3 actions</text>
+<rect x="80" y="1560" width="180" height="82" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5"/>
+<text x="170" y="1587.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Next state s′</text>
+<text x="170" y="1614.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">logged r, done d</text>
+<polyline points="260,1601 335,1601" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="335,1601 326.0,1596.95 326.0,1605.05" fill="#314254"/>
+<rect x="335" y="1550" width="610" height="102" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5" stroke-dasharray="7 6"/>
+<polyline points="335,1550 945,1550 945,1652 335,1652 335,1550" fill="none" stroke="#314254" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="640" y="1586.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">Frozen Q_target · same 6 → 128 → 128 → 3 network</text>
+<text x="640" y="1615.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">ReLU after each hidden layer · no gradient</text>
+<polyline points="945,1601 1010,1601" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1010,1601 1001.0,1596.95 1001.0,1605.05" fill="#314254"/>
+<rect x="1010" y="1550" width="490" height="102" rx="3" fill="#DFF2EC" stroke="#2E7A6B" stroke-width="1.5"/>
+<text x="1255" y="1586.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">V(s′) = max over safe a of Q_target(s′,a)</text>
+<text x="1255" y="1616.0" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">V = 0 when no next action is allowed</text>
+<polyline points="1500,1601 1550,1601" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1550,1601 1541.0,1596.95 1541.0,1605.05" fill="#314254"/>
+<rect x="1550" y="1550" width="480" height="102" rx="3" fill="#F3F5F7" stroke="#314254" stroke-width="1.5"/>
+<text x="1790" y="1585.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">y = r + γ(1 − d)V(s′)</text>
+<text x="1790" y="1616.5" font-family="Arial, DejaVu Sans, sans-serif" font-size="20" font-weight="400" fill="#1E2C3A" text-anchor="middle" dominant-baseline="central">γ = 0.99 · stop-gradient target</text>
+<polyline points="1790,1550 1790,1496 1920,1496 1920,1469" fill="none" stroke="#314254" stroke-width="1.7"/>
+<polygon points="1920,1469 1915.95,1478.0 1924.05,1478.0" fill="#314254"/>
+<polyline points="790,1440 790,1520 640,1520 640,1550" fill="none" stroke="#3D6A9B" stroke-width="1.7" stroke-dasharray="7 6"/>
+<polygon points="640,1550 644.05,1541.0 635.95,1541.0" fill="#3D6A9B"/>
+<text x="640" y="1700" font-family="Arial, DejaVu Sans, sans-serif" font-size="19" font-weight="400" fill="#3D6A9B" text-anchor="middle" dominant-baseline="central">Polyak: theta_target ← (1 − τ) theta_target + τθ,  τ = 0.01</text>
+<text x="1545" y="1700" font-family="Arial, DejaVu Sans, sans-serif" font-size="18" font-weight="400" fill="#607384" text-anchor="middle" dominant-baseline="central">Masks constrain selection and Bellman maxima, not logsumexp</text>
+<text x="65" y="1760" font-family="Arial, DejaVu Sans, sans-serif" font-size="17" font-weight="400" fill="#607384" text-anchor="start" dominant-baseline="central">a: arousal · n: negative affect · e: engagement · c: confidence · m: missing fraction</text>
+<text x="2035" y="1760" font-family="Arial, DejaVu Sans, sans-serif" font-size="16" font-weight="400" fill="#607384" text-anchor="end" dominant-baseline="central">Research architecture; synthetic execution checks do not establish clinical efficacy.</text>
+</svg>

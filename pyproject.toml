@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gdtaid-research"
+version = "0.1.0"
+description = "Modular, offline research baselines for state-conditioned game dialogue and intervention policies"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.26,<3"]
+
+[project.optional-dependencies]
+diagrams = ["Pillow>=10"]
+train = ["torch>=2.6,<3", "transformers>=4.51,<5", "peft>=0.15,<0.19", "accelerate>=1.5,<2", "safetensors>=0.5", "sentencepiece>=0.2"]
+images = ["torch>=2.6,<3", "diffusers>=0.33,<0.37", "transformers>=4.51,<5", "accelerate>=1.5,<2", "sentencepiece>=0.2", "safetensors>=0.5", "Pillow>=10"]
+
+[project.scripts]
+gdtaid = "gdtaid.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
